@@ -1,0 +1,27 @@
+.preset-control {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 9px;
+  margin-top: 20px;
+}
+.preset-control label {
+  font-size: 11px;
+  font-weight: 700;
+}
+.preset-control select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--ink);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.preset-control select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

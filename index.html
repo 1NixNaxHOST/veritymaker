@@ -1,0 +1,703 @@
+<!doctype html> 
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" id="themeColorMeta" />
+    <title>Verity Maker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="presets.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="radio-control" aria-label="Verity Radio">
+        <div class="radio-control__heading">
+          <span class="radio-control__signal" aria-hidden="true"></span>
+          <span class="radio-control__name">Verity Radio</span>
+          <output id="musicVolumeValue" for="musicVolume">35%</output>
+        </div>
+        <label class="sr-only" for="musicVolume">Music volume</label>
+        <input id="musicVolume" type="range" min="0" max="100" value="35" />
+        <div class="radio-transport" aria-label="Radio playback controls">
+          <button id="radioPrevious" type="button" aria-label="Previous track" title="Previous track">&#9198;</button>
+          <button id="radioPlayPause" type="button" aria-label="Play radio" title="Play radio">&#9654;</button>
+          <button id="radioNext" type="button" aria-label="Next track" title="Next track">&#9197;</button>
+        </div>
+        <button
+          class="radio-mode-toggle"
+          id="instrumentalToggle"
+          type="button"
+          role="switch"
+          aria-checked="false"
+          aria-label="Switch to instrumental tracks"
+        >
+          <span>Instrumental</span>
+          <span class="radio-mode-toggle__switch" aria-hidden="true"></span>
+        </button>
+        <button
+          class="radio-mode-toggle"
+          id="slowedReverbToggle"
+          type="button"
+          role="switch"
+          aria-checked="false"
+          aria-label="Switch to slowed and reverb mode"
+        >
+          <span>Slowed + Reverb</span>
+          <span class="radio-mode-toggle__switch" aria-hidden="true"></span>
+        </button>
+        <button
+          class="radio-mode-toggle"
+          id="spedUpToggle"
+          type="button"
+          role="switch"
+          aria-checked="false"
+          aria-label="Switch to sped up and pitched up mode"
+        >
+          <span>Sped Up + Pitched</span>
+          <span class="radio-mode-toggle__switch" aria-hidden="true"></span>
+        </button>
+      </section>
+
+      <section class="builder-view" id="builderView" aria-label="Verity variant builder">
+        <header class="topbar">
+          <div class="wordmark">Verity Maker</div>
+          <div class="topbar-actions">
+            <button class="scene-button" id="newSceneButton" type="button" aria-label="Create a new Verity scene">
+              <span aria-hidden="true">✦</span>
+              <span>NEW SCENE</span>
+            </button>
+            <button class="invite-button" type="button" aria-label="Invite someone to create together">
+              <span aria-hidden="true">+</span>
+              <span>INVITE</span>
+            </button>
+            <a
+              class="meet-verity-button"
+              href="https://websim.com/@Segual/line-to-meet-verity"
+              aria-label="Meet Verity"
+            >
+              MEET VERITY
+            </a>
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+              <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+              <span class="theme-toggle__label">Dark</span>
+            </button>
+            <button class="community-button" type="button" aria-label="Open Community">
+              <span class="community-button__icon" aria-hidden="true">◎</span>
+              <span class="community-button__label">Community</span>
+            </button>
+            <button class="competition-button" id="competitionButton" type="button" aria-label="Open the competition results">
+              <span aria-hidden="true">★</span>
+              <span>Competition</span>
+            </button>
+            <div class="step-marker" aria-label="Step 1 of 3">
+              <span class="step-marker__active">01</span>
+              <span class="step-marker__line"></span>
+              <span>02</span>
+              <span class="step-marker__line"></span>
+              <span>03</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="builder-grid">
+          <aside class="controls" aria-label="Color controls">
+            <div class="section-kicker">Customize</div>
+            <div class="preset-control">
+              <label for="verityPreset">Verity presets</label>
+              <select id="verityPreset">
+                <option value="" hidden>Custom</option>
+                <option value="verity" selected>Verity</option>
+                <option value="falsity">Falsity</option>
+                <option value="lovity">Lovity</option>
+                <option value="cruelty">Cruelty</option>
+                <option value="curiosity">Curiosity</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <div class="control-heading">
+                <label for="colorPicker">Replace color</label>
+                <output id="colorValue" for="colorPicker">#F2C94C</output>
+              </div>
+              <input id="colorPicker" type="color" value="#f2c94c" />
+            </div>
+
+            <div class="color-readout">
+              <span class="color-dot" id="colorDot" aria-hidden="true"></span>
+              <span id="colorName">Yellow Verity</span>
+            </div>
+
+            <button
+              class="artstyle-toggle"
+              id="casualArtstyleToggle"
+              type="button"
+              role="switch"
+              aria-checked="false"
+              aria-label="Use Casual Artstyle"
+            >
+              <span>Casual Artstyle</span>
+              <span class="artstyle-toggle__switch" aria-hidden="true"></span>
+            </button>
+            <button
+              class="artstyle-toggle"
+              id="threeToggle"
+              type="button"
+              role="switch"
+              aria-checked="false"
+              aria-label="Use 3D Model"
+            >
+              <span>3D Model</span>
+              <span class="artstyle-toggle__switch" aria-hidden="true"></span>
+            </button>
+            <button
+              class="artstyle-toggle"
+              id="makeupToggle"
+              type="button"
+              role="switch"
+              aria-checked="false"
+              aria-controls="makeupPanel"
+              aria-label="Add makeup overlays"
+            >
+              <span>Makeup</span>
+              <span class="artstyle-toggle__switch" aria-hidden="true"></span>
+            </button>
+            <button
+              class="artstyle-toggle"
+              id="splitFaceToggle"
+              type="button"
+              role="switch"
+              aria-checked="false"
+              aria-controls="splitFaceControls"
+              aria-label="Use a split face"
+            >
+              <span>Split Face</span>
+              <span class="artstyle-toggle__switch" aria-hidden="true"></span>
+            </button>
+            <div class="split-face-controls is-hidden" id="splitFaceControls">
+              <label class="split-face-control">
+                <span>Top 50%</span>
+                <select id="splitTopSelect" aria-label="Choose the top 50 percent of the face"></select>
+              </label>
+              <label class="split-face-control">
+                <span>Bottom 50%</span>
+                <select id="splitBottomSelect" aria-label="Choose the bottom 50 percent of the face"></select>
+              </label>
+            </div>
+          </aside>
+
+          <section class="preview-column">
+            <div class="preview-stage">
+              <div class="preview-art-stack" id="previewArtStack">
+                <img
+                  id="previewImage"
+                  class="preview-image"
+                  src="uploads/Verity.webp"
+                  alt="Your selected Verity variant"
+                />
+                <div class="makeup-layer" id="makeupLayer" aria-hidden="true"></div>
+              </div>
+              <div class="three-preview is-hidden" id="threePreview" aria-label="Interactive 3D Verity preview"></div>
+            </div>
+          </section>
+
+          <aside class="makeup-panel is-hidden" id="makeupPanel" aria-label="Makeup overlays">
+            <div class="section-kicker">Makeup</div>
+            <div class="makeup-panel__heading">
+              <span>Choose overlays</span>
+              <div class="makeup-panel__heading-actions">
+                <output id="makeupCount">0 selected</output>
+                <button class="upload-makeup-button" id="uploadMakeupButton" type="button">
+                  <span aria-hidden="true">＋</span>
+                  <span>Upload makeup</span>
+                </button>
+              </div>
+            </div>
+            <div class="makeup-options" id="makeupOptions"></div>
+          </aside>
+        </div>
+
+        <section class="variant-picker" aria-label="Choose a Verity base">
+          <div class="picker-heading">
+            <div class="section-kicker">Choose a base</div>
+            <button class="upload-face-button" id="uploadFaceButton" type="button">
+              <span aria-hidden="true">＋</span>
+              <span>Upload face or base</span>
+            </button>
+          </div>
+          <div class="variant-tray" id="variantTray"></div>
+        </section>
+
+        <button class="continue-tab" id="continueButton" type="button">
+          <span id="continueLabel">Continue</span>
+          <span class="button-arrow" aria-hidden="true">-&gt;</span>
+        </button>
+      </section>
+
+      <section class="scene-view is-hidden" id="sceneView" aria-label="Verity scene creator">
+        <header class="topbar">
+          <div class="wordmark">Verity Maker</div>
+          <div class="topbar-actions">
+            <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+              <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+              <span class="theme-toggle__label">Dark</span>
+            </button>
+            <button class="community-button" type="button" aria-label="Open Community">
+              <span class="community-button__icon" aria-hidden="true">◎</span>
+              <span class="community-button__label">Community</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="scene-content">
+          <div class="scene-heading">
+            <div>
+              <div class="section-kicker">New scene</div>
+              <h1>Choose a<br /><span>Verity scene.</span></h1>
+            </div>
+            <button class="scene-back-button is-hidden" id="scenePickerBackButton" type="button">← Scenes</button>
+          </div>
+
+          <div class="scene-picker" id="scenePicker">
+            <button class="scene-picker-card" type="button" data-scene-index="0">
+              <span class="scene-picker-card__number">01</span>
+              <span class="scene-picker-card__title">Verity Scene 1</span>
+              <span class="scene-picker-card__action">Open scene →</span>
+            </button>
+            <button class="scene-picker-card" type="button" data-scene-index="1">
+              <span class="scene-picker-card__number">02</span>
+              <span class="scene-picker-card__title">Verity Scene 2</span>
+              <span class="scene-picker-card__action">Open scene →</span>
+            </button>
+          </div>
+
+          <div class="scene-workspace is-hidden" id="sceneWorkspace">
+            <div class="scene-render-stage">
+              <div class="scene-preview" id="scenePreview" aria-label="Interactive Verity scene preview"></div>
+            </div>
+            <aside class="scene-controls">
+              <div class="section-kicker" id="sceneWorkspaceKicker">Verity Scene 1</div>
+              <p class="scene-instructions">Edit each Verity, then render the finished scene.</p>
+              <div class="scene-verity-list" id="sceneVerityList"></div>
+              <button class="scene-render-button" id="sceneRenderButton" type="button" disabled>
+                <span>Render scene</span>
+                <span class="button-arrow" aria-hidden="true">-&gt;</span>
+              </button>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="naming-view is-hidden" id="namingView" aria-label="Name your Verity variant">
+        <header class="topbar">
+          <div class="wordmark">Verity Maker</div>
+          <div class="topbar-actions">
+            <button class="invite-button" type="button" aria-label="Invite someone to create together">
+              <span aria-hidden="true">+</span>
+              <span>INVITE</span>
+            </button>
+            <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+              <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+              <span class="theme-toggle__label">Dark</span>
+            </button>
+            <button class="community-button" type="button" aria-label="Open Community">
+              <span class="community-button__icon" aria-hidden="true">◎</span>
+              <span class="community-button__label">Community</span>
+            </button>
+            <div class="step-marker" aria-label="Step 2 of 3">
+              <span>01</span>
+              <span class="step-marker__line"></span>
+              <span class="step-marker__active">02</span>
+              <span class="step-marker__line"></span>
+              <span>03</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="naming-layout">
+          <div class="naming-preview">
+            <div class="preview-stage preview-stage--naming">
+              <div class="preview-art-stack" id="namingArtStack">
+                <img
+                  id="namingImage"
+                  class="preview-image"
+                  src="uploads/Verity.webp"
+                  alt="Your finished Verity variant"
+                />
+                <div class="makeup-layer" id="namingMakeupLayer" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="name-panel">
+            <div class="section-kicker">Make it official</div>
+            <h1>What’s your<br /><span>Verity’s name?</span></h1>
+            <label class="sr-only" for="nameInput">Name your Verity variant</label>
+            <input
+              id="nameInput"
+              class="name-input"
+              type="text"
+              maxlength="42"
+              autocomplete="off"
+              placeholder="Name your verity variant! e.g Lovity, Curiosity."
+            />
+            <div class="name-actions">
+              <button class="back-button" id="backButton" type="button">← Back</button>
+              <button class="share-button" id="shareButton" type="button" disabled>
+                <span id="shareButtonLabel">Share variant</span>
+                <span class="button-arrow" aria-hidden="true">-&gt;</span>
+              </button>
+            </div>
+            <p class="share-note" id="shareNote">Your variant will be posted to the comments with its image.</p>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="scene-naming-view is-hidden" id="sceneNamingView" aria-label="Name your Verity scene">
+        <header class="topbar">
+          <div class="wordmark">Verity Maker</div>
+          <div class="topbar-actions">
+            <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+              <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+              <span class="theme-toggle__label">Dark</span>
+            </button>
+          </div>
+        </header>
+        <div class="scene-naming-layout">
+          <div class="scene-naming-preview">
+            <div class="scene-render-stage scene-render-stage--naming">
+              <img id="sceneNamingImage" class="scene-naming-image" alt="Your rendered Verity scene" />
+            </div>
+          </div>
+          <div class="name-panel">
+            <div class="section-kicker">Make it official</div>
+            <h1>What’s your<br /><span>scene’s name?</span></h1>
+            <label class="sr-only" for="sceneNameInput">Name your Verity scene</label>
+            <input
+              id="sceneNameInput"
+              class="name-input"
+              type="text"
+              maxlength="42"
+              autocomplete="off"
+              placeholder="Name your Verity scene!"
+            />
+            <div class="name-actions">
+              <button class="back-button" id="sceneNamingBackButton" type="button">← Back</button>
+              <button class="share-button" id="sceneShareButton" type="button" disabled>
+                <span id="sceneShareButtonLabel">Share scene</span>
+                <span class="button-arrow" aria-hidden="true">-&gt;</span>
+              </button>
+            </div>
+            <p class="share-note" id="sceneShareNote">Your scene will be posted to the comments with its image.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chat-view is-hidden" id="chatView" aria-label="Chat with your Verity">
+        <header class="topbar">
+          <div class="wordmark">Verity Maker</div>
+          <div class="topbar-actions">
+            <button class="invite-button" type="button" aria-label="Invite someone to create together">
+              <span aria-hidden="true">+</span>
+              <span>INVITE</span>
+            </button>
+            <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+              <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+              <span class="theme-toggle__label">Dark</span>
+            </button>
+            <button class="community-button" type="button" aria-label="Open Community">
+              <span class="community-button__icon" aria-hidden="true">◎</span>
+              <span class="community-button__label">Community</span>
+            </button>
+            <div class="step-marker" aria-label="Step 3 of 3">
+              <span>01</span>
+              <span class="step-marker__line"></span>
+              <span>02</span>
+              <span class="step-marker__line"></span>
+              <span class="step-marker__active">03</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="verity-chat" id="verityChat">
+          <div class="chat-heading">
+            <div>
+              <div class="section-kicker" id="chatKicker">Your Verity is ready</div>
+              <h2 id="chatTitle">Chat with your Verity</h2>
+            </div>
+            <span class="chat-live-label"><span aria-hidden="true"></span>Online</span>
+          </div>
+          <div class="chat-messages" id="chatMessages" aria-live="polite">
+            <p class="chat-empty">Ask anything.</p>
+          </div>
+          <form class="chat-form" id="chatForm">
+            <label class="sr-only" for="chatInput">Message your Verity</label>
+            <input id="chatInput" type="text" autocomplete="off" maxlength="1000" placeholder="Message your Verity…" />
+            <button id="chatSendButton" type="submit">Send <span class="button-arrow" aria-hidden="true">-&gt;</span></button>
+          </form>
+          <button
+            class="competition-entry-toggle"
+            id="competitionEntryToggle"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            disabled
+          >
+            <span>Competition closed</span>
+            <span class="competition-entry-toggle__switch" aria-hidden="true"></span>
+          </button>
+          <p class="competition-entry-note" id="competitionEntryNote">The competition is over. Submissions are closed — thanks for participating!</p>
+        </div>
+      </section>
+
+      <section class="community-view is-hidden" id="communityView" aria-label="Verity Community">
+        <header class="topbar">
+          <div class="wordmark">Verity Maker</div>
+          <div class="topbar-actions">
+            <button class="invite-button" type="button" aria-label="Invite someone to create together">
+              <span aria-hidden="true">+</span>
+              <span>INVITE</span>
+            </button>
+            <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+              <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+              <span class="theme-toggle__label">Dark</span>
+            </button>
+            <button class="community-button is-active" type="button" aria-label="Community" aria-pressed="true" aria-current="page">
+              <span class="community-button__icon" aria-hidden="true">◎</span>
+              <span class="community-button__label">Community</span>
+            </button>
+            <button class="competition-button" type="button" aria-label="Open the competition results">
+              <span aria-hidden="true">★</span>
+              <span>Competition</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="community-content">
+          <div class="community-heading">
+            <div>
+              <div class="section-kicker">Community</div>
+              <h1>Every Verity, together.</h1>
+            </div>
+            <span class="community-count" id="communityCount"></span>
+          </div>
+          <div class="community-status" id="communityStatus" role="status" aria-live="polite">Loading variants…</div>
+          <div class="community-grid" id="communityGrid"></div>
+        </div>
+      </section>
+
+      <section class="competition-view is-hidden" id="competitionView" aria-label="Competition results">
+        <header class="topbar">
+          <div class="wordmark">Verity Maker</div>
+          <div class="topbar-actions">
+            <button class="community-button" id="competitionCommunityButton" type="button" aria-label="Open Community">
+              <span class="community-button__icon" aria-hidden="true">◎</span>
+              <span class="community-button__label">Community</span>
+            </button>
+            <button class="competition-button is-active" type="button" aria-label="Competition" aria-pressed="true">
+              <span aria-hidden="true">★</span>
+              <span>Competition</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="competition-content">
+          <div class="competition-heading">
+            <div>
+              <div class="section-kicker">Competition complete</div>
+              <h1>THANKS FOR<br /><span>PARTICIPATING.</span></h1>
+            </div>
+            <span class="competition-count" id="competitionCount">3 winners</span>
+          </div>
+          <p class="competition-rules-note">
+            The competition is over — thanks to everyone who participated!
+          </p>
+          <div class="competition-status" id="competitionStatus" role="status" aria-live="polite">Here are the final results.</div>
+          <div class="competition-grid competition-results" id="competitionGrid">
+            <article class="competition-result-card">
+              <div class="competition-result-card__rank">01 <span>First place</span></div>
+              <div class="competition-result-card__image-wrap">
+                <img id="competitionWinnerImageEternity" class="competition-result-card__image" alt="Eternity Verity" hidden />
+                <span id="competitionWinnerLoadingEternity">Loading artwork…</span>
+              </div>
+              <div class="competition-result-card__name">Eternity</div>
+              <div class="competition-result-card__creator">by TheQueen</div>
+              <a
+                class="competition-profile-button"
+                href="https://websim.com/@TheQueen"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Visit TheQueen’s profile <span aria-hidden="true">-&gt;</span>
+              </a>
+              <button class="competition-closed-button" type="button" disabled>Boosting closed</button>
+            </article>
+            <article class="competition-result-card">
+              <div class="competition-result-card__rank">02 <span>Second place</span></div>
+              <div class="competition-result-card__image-wrap">
+                <img id="competitionWinnerImageWeirdity" class="competition-result-card__image" alt="Weirdity Verity" hidden />
+                <span id="competitionWinnerLoadingWeirdity">Loading artwork…</span>
+              </div>
+              <div class="competition-result-card__name">Weirdity</div>
+              <div class="competition-result-card__creator">by imgonnagetmyUFO</div>
+              <a
+                class="competition-profile-button"
+                href="https://websim.com/@imgonnagetmyUFO"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Visit imgonnagetmyUFO’s profile <span aria-hidden="true">-&gt;</span>
+              </a>
+              <button class="competition-closed-button" type="button" disabled>Boosting closed</button>
+            </article>
+            <article class="competition-result-card">
+              <div class="competition-result-card__rank">03 <span>Third place</span></div>
+              <div class="competition-result-card__image-wrap">
+                <img id="competitionWinnerImageMouthity" class="competition-result-card__image" alt="Mouthity Verity" hidden />
+                <span id="competitionWinnerLoadingMouthity">Loading artwork…</span>
+              </div>
+              <div class="competition-result-card__name">Mouthity</div>
+              <div class="competition-result-card__creator">by purplebreeze</div>
+              <a
+                class="competition-profile-button"
+                href="https://websim.com/@purplebreeze"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Visit purplebreeze’s profile <span aria-hidden="true">-&gt;</span>
+              </a>
+              <button class="competition-closed-button" type="button" disabled>Boosting closed</button>
+            </article>
+          </div>
+          <details class="competition-submissions" id="competitionSubmissions">
+            <summary>
+              <span>Everyone who submitted</span>
+              <span class="competition-submissions__count" id="competitionSubmissionCount">Loading…</span>
+            </summary>
+            <div class="competition-submission-list" id="competitionSubmissionList">
+              <div class="community-empty">Loading submissions…</div>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="invite-modal is-hidden" id="inviteModal" role="dialog" aria-modal="true" aria-labelledby="inviteModalTitle">
+      <button class="invite-modal__backdrop" id="inviteModalBackdrop" type="button" aria-label="Close invite dialog"></button>
+      <div class="invite-modal__card">
+        <div class="invite-modal__heading">
+          <div>
+            <div class="section-kicker">Create together</div>
+            <h2 id="inviteModalTitle">Invite someone</h2>
+          </div>
+          <button class="modal-close-button" id="inviteModalClose" type="button" aria-label="Close invite dialog">×</button>
+        </div>
+        <p class="invite-modal__note" id="inviteModalNote">Everyone currently connected to Verity Maker appears here.</p>
+        <div class="invite-roster" id="inviteRoster" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="upload-modal is-hidden" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle">
+      <button class="upload-modal__backdrop" id="uploadModalBackdrop" type="button" aria-label="Close upload dialog"></button>
+      <div class="upload-modal__card">
+        <div class="invite-modal__heading">
+          <div>
+            <div class="section-kicker">Add your art</div>
+            <h2 id="uploadModalTitle">What is it?</h2>
+          </div>
+          <button class="modal-close-button" id="uploadModalClose" type="button" aria-label="Close upload dialog">×</button>
+        </div>
+        <p class="invite-modal__note">Choose how to use this image in your Verity.</p>
+        <div class="upload-modal__actions">
+          <button class="upload-kind-button" type="button" data-upload-kind="face">
+            <strong>Face</strong>
+            <span>Center it on the unenergized base.</span>
+          </button>
+          <button class="upload-kind-button" type="button" data-upload-kind="base">
+            <strong>Base</strong>
+            <span>Use it as its own base.</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="upload-modal makeup-upload-modal is-hidden" id="makeupUploadModal" role="dialog" aria-modal="true" aria-labelledby="makeupUploadModalTitle">
+      <button class="upload-modal__backdrop" id="makeupUploadModalBackdrop" type="button" aria-label="Close makeup layer dialog"></button>
+      <div class="upload-modal__card">
+        <div class="invite-modal__heading">
+          <div>
+            <div class="section-kicker">Add your makeup</div>
+            <h2 id="makeupUploadModalTitle">Choose a layer.</h2>
+          </div>
+          <button class="modal-close-button" id="makeupUploadModalClose" type="button" aria-label="Close makeup layer dialog">×</button>
+        </div>
+        <p class="invite-modal__note">Decide how your uploaded face paint blends with the Verity.</p>
+        <div class="upload-modal__actions">
+          <button class="upload-kind-button" type="button" data-makeup-layer-style="top">
+            <strong>On top</strong>
+            <span>Place the makeup above the face. This is the normal layer style.</span>
+          </button>
+          <button class="upload-kind-button" type="button" data-makeup-layer-style="behind">
+            <strong>Behind</strong>
+            <span>Blend it into the face with an Overlay-style finish so the face stays visible.</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="invite-notification is-hidden" id="inviteNotification" role="dialog" aria-labelledby="inviteNotificationTitle">
+      <div class="section-kicker">Create together</div>
+      <p id="inviteNotificationTitle"></p>
+      <div class="invite-notification__actions">
+        <button class="invite-notification__decline" id="declineInviteButton" type="button">Decline</button>
+        <button class="invite-notification__accept" id="acceptInviteButton" type="button">Accept</button>
+      </div>
+    </div>
+    <aside class="collab-chat is-hidden" id="collabChat" aria-label="Create together chat">
+      <div class="collab-chat__heading">
+        <div>
+          <div class="section-kicker">Create together</div>
+          <strong id="collabChatTitle">Chat</strong>
+        </div>
+        <span class="chat-live-label"><span aria-hidden="true"></span>Live</span>
+      </div>
+      <div class="collab-chat__messages" id="collabChatMessages" aria-live="polite"></div>
+      <form class="collab-chat__form" id="collabChatForm">
+        <label class="sr-only" for="collabChatInput">Message your collaborator</label>
+        <input id="collabChatInput" type="text" maxlength="500" autocomplete="off" placeholder="Say something…" />
+        <button type="submit" aria-label="Send message">→</button>
+      </form>
+    </aside>
+    <div class="support-modal is-hidden" id="supportModal" role="dialog" aria-modal="true" aria-labelledby="supportModalTitle">
+      <button class="support-modal__backdrop" id="supportModalBackdrop" type="button" aria-label="Close support message"></button>
+      <div class="support-modal__card">
+        <div class="section-kicker">One tiny favor</div>
+        <h2 id="supportModalTitle">Give the project a heart <span aria-hidden="true">♥</span></h2>
+        <p>Hearting this project supports the developer and helps Verity keep growing.</p>
+        <button class="support-modal__close" id="supportModalClose" type="button">Continue to Verity <span class="button-arrow" aria-hidden="true">-&gt;</span></button>
+      </div>
+    </div>
+    <div class="competition-intro-modal is-hidden" id="competitionIntroModal" role="dialog" aria-modal="true" aria-labelledby="competitionIntroTitle">
+      <button class="competition-intro-modal__backdrop" id="competitionIntroBackdrop" type="button" aria-label="Close support offer"></button>
+      <div class="competition-intro-modal__card">
+        <div class="section-kicker" id="supportOfferKicker">Support Verity Maker</div>
+        <h2 id="competitionIntroTitle">SUPPORT VERITY MAKER.<br /><span>GET MORE VERITY MAKER.</span></h2>
+        <p class="competition-intro-modal__lead" id="supportOfferLead">
+          Watch this TikTok about Verity Maker all the way through to unlock the HORRIFIED and MONSTER bases.
+        </p>
+        <div class="competition-intro-modal__actions">
+          <button class="back-button" id="competitionIntroClose" type="button">ILL PASS</button>
+          <button class="share-button" id="competitionIntroOpen" type="button">
+            <span>WATCH</span>
+            <span class="button-arrow" aria-hidden="true">-&gt;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
